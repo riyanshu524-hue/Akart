@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth, currentUser } from '/assets/js/lib/supabase.js';
+        await initAuth();
+        if (!currentUser) window.location.href = '/login';
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .account-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; cursor: pointer; transition: var(--transition); }
+        .account-card:hover { background: #f7fafa; }
+        .account-card h3 { font-size: 1.125rem; }
+        .account-card p { font-size: 0.875rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <div class="container py-8">
+        <h1 class="mb-4">Your Account</h1>
+        <div class="grid grid-cols-3 gap-6 mt-4">
+            <a href="/orders" class="account-card" style="text-decoration: none; color: inherit;">
+                <h3>Your Orders</h3>
+                <p>Track, return, or buy things again</p>
+            </a>
+            <div class="account-card" id="edit-profile">
+                <h3>Login & security</h3>
+                <p>Edit login, name, and mobile number</p>
+            </div>
+            <div class="account-card">
+                <h3>Your Addresses</h3>
+                <p>Edit addresses for orders and gifts</p>
+            </div>
+        </div>
+        
+        <div class="section-box mt-4" style="max-width: 600px;">
+            <h2 class="mb-4">Profile Information</h2>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="prof-name" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/profile.js"></script>
+</body>
+</html>

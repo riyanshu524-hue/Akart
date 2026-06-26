@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth } from '/assets/js/lib/supabase.js';
+        await initAuth();
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border-color); }
+        .cart-item img { width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md); }
+        .cart-details { flex-grow: 1; }
+    </style>
+</head>
+<body>
+    <div class="container py-8">
+        <h1 class="mb-4">Your Cart</h1>
+        <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <div>
+                <div id="cart-items-container">
+                    <p>Loading cart...</p>
+                </div>
+            </div>
+            <div>
+                <div class="product-card" style="padding: 1.5rem; position: sticky; top: 100px;">
+                    <h3>Order Summary</h3>
+                    <div style="display:flex; justify-content:space-between; margin-top:1rem;">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-weight-bold">₹0</span>
+                    </div>
+                    <hr style="margin: 1rem 0; border-color: var(--border-color);">
+                    <div style="display:flex; justify-content:space-between; margin-bottom: 1.5rem;">
+                        <strong>Total</strong>
+                        <strong id="cart-total" class="product-price">₹0</strong>
+                    </div>
+                    <a href="/checkout" class="btn btn-primary" style="width:100%;" id="checkout-btn">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="/assets/js/cart.js"></script>
+</body>
+</html>

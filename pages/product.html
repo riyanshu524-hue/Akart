@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product View</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth } from '/assets/js/lib/supabase.js';
+        await initAuth();
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .product-page-grid {
+            display: grid;
+            grid-template-columns: 40px 400px 1fr 280px;
+            gap: 1.5rem;
+            background: white;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            min-height: 600px;
+        }
+        
+        @media (max-width: 1024px) {
+            .product-page-grid { grid-template-columns: 80px 1fr 300px; }
+            .details-col { grid-column: 1 / -1; }
+        }
+
+        .gallery-thumbs { display: flex; flex-direction: column; gap: 10px; }
+        .gallery-thumb { width: 40px; height: 40px; object-fit: contain; cursor: pointer; border: 1px solid var(--border-color); border-radius: 2px; padding: 2px; }
+        .gallery-thumb.active { border: 2px solid var(--accent-secondary); box-shadow: 0 0 3px rgba(228, 121, 17, 0.5); }
+        .gallery-main { width: 100%; height: 500px; object-fit: contain; cursor: zoom-in; }
+        
+        .buy-box {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            background: #fff;
+            height: fit-content;
+        }
+
+        .vendor-list-item {
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .vendor-list-item:first-child { border-top: none; }
+        
+        .buy-box-price { font-size: 1.75rem; color: var(--price-color); line-height: 1.2; }
+        .delivery-msg { font-size: 0.875rem; line-height: 1.4; margin: 0.5rem 0; }
+        .in-stock { color: #007600; font-size: 1.125rem; margin: 0.5rem 0; font-weight: 500; }
+        
+        .sold-by-grid {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 0.25rem 1rem;
+            font-size: 0.75rem;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+        }
+        .sold-by-grid a { color: var(--link-color); }
+        
+        .feature-bullets { margin: 1rem 0 1rem 1.25rem; font-size: 0.875rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Breadcrumb placeholder -->
+        <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+            Home &rsaquo; Products &rsaquo; <span id="breadcrumb-title">...</span>
+        </div>
+
+        <div class="product-page-grid" id="product-container">
+            <div class="skeleton" style="grid-column: 1/-1; height: 500px;"></div>
+        </div>
+        
+        <div class="section-box mt-4" id="vendors-section" style="display:none;">
+            <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Other Sellers on AmazonClone</h2>
+            <div id="vendor-offers"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="/assets/js/product.js"></script>
+</body>
+</html>

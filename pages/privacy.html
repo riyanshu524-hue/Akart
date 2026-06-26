@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .policy-container { max-width: 800px; margin: 4rem auto; padding: 2rem; background: #fff; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        .policy-container h1 { font-size: 2rem; margin-bottom: 1rem; }
+        .policy-container h2 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        .policy-container p { margin-bottom: 1rem; color: var(--text-secondary); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="container policy-container">
+        <h1>Privacy Policy</h1>
+        <p>Last updated: <span id="date"></span></p>
+
+        <h2>1. Information We Collect</h2>
+        <p>We collect information you provide directly to us, such as when you create or modify your account, request on-demand services, contact customer support, or otherwise communicate with us. This information may include: name, email, phone number, postal address, profile picture, payment method, items requested (for delivery services), delivery notes, and other information you choose to provide.</p>
+
+        <h2>2. How We Use Information</h2>
+        <p>We use the information we collect to provide, maintain, and improve our services, such as to facilitate payments, send receipts, provide products and services you request, develop new features, provide customer support, and authenticate users.</p>
+
+        <h2>3. Data Security</h2>
+        <p>We take reasonable measures to help protect information about you from loss, theft, misuse and unauthorized access, disclosure, alteration and destruction.</p>
+
+        <h2>4. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us at support@<span class="site-domain">ourwebsite.com</span>.</p>
+    </div>
+    <script>
+        document.getElementById('date').textContent = new Date().toLocaleDateString();
+        document.querySelectorAll('.site-domain').forEach(el => el.textContent = window.location.hostname);
+    </script>
+</body>
+</html>

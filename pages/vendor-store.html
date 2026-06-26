@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Store</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth } from '/assets/js/lib/supabase.js';
+        await initAuth();
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .store-header {
+            background: #fff;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .store-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+        .store-name { font-size: 2rem; font-weight: 700; color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="store-header" id="store-header">
+        <div class="container">
+            <div class="skeleton" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1rem;"></div>
+            <div class="skeleton" style="height: 30px; width: 200px; margin: 0 auto;"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="mb-4">Products from this Seller</h2>
+        <div id="products-grid" class="grid grid-cols-4 gap-4">
+            <!-- Loading -->
+            <div class="product-card skeleton" style="height: 300px;"></div>
+            <div class="product-card skeleton" style="height: 300px;"></div>
+            <div class="product-card skeleton" style="height: 300px;"></div>
+            <div class="product-card skeleton" style="height: 300px;"></div>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { supabase } from '/assets/js/lib/supabase.js';
+        import { createProductCard } from '/assets/js/lib/components.js';
+
+        async function loadStore() {
+            // Extract slug from path /store/slug
+            const pathParts = window.location.pathname.split('/');
+            const slug = pathParts[pathParts.length - 1];
+
+            if (!slug) return;
+
+            const { data: vendor, error: vendorErr } = await supabase.from('vendors').select('*').eq('slug', slug).single();
+            const header = document.getElementById('store-header');
+            
+            if (vendorErr || !vendor) {
+                header.innerHTML = '<div class="container"><h2>Store not found</h2></div>';
+                document.getElementById('products-grid').innerHTML = '';
+                return;
+            }
+
+            document.title = vendor.name + ' - Storefront';
+            header.innerHTML = `
+                <div class="container">
+                    \${vendor.logo_url ? `<img src="\${vendor.logo_url}" class="store-logo" alt="\${vendor.name}">` : ''}
+                    <h1 class="store-name">\${vendor.name}</h1>
+                    <p class="text-secondary mt-2">\${vendor.description || 'Welcome to our store!'}</p>
+                </div>
+            `;
+
+            const { data: products } = await supabase.from('products_view')
+                .select('*, vendor_products!inner(vendor_id)')
+                .eq('vendor_products.vendor_id', vendor.id);
+            
+            const grid = document.getElementById('products-grid');
+            if (products && products.length > 0) {
+                // Deduplicate if needed (postgrest might return duplicates due to inner join)
+                const uniqueIds = new Set();
+                const uniqueProducts = products.filter(p => {
+                    if (uniqueIds.has(p.id)) return false;
+                    uniqueIds.add(p.id);
+                    return true;
+                });
+                grid.innerHTML = uniqueProducts.map(p => createProductCard(p)).join('');
+            } else {
+                grid.innerHTML = '<p style="grid-column: 1/-1;">No products available from this seller.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadStore);
+    </script>
+</body>
+</html>

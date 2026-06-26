@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Marketplace</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth } from './assets/js/lib/supabase.js';
+        await initAuth();
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .hero-banner {
+            background: linear-gradient(to bottom, #232f3e, #eaeded 90%);
+            padding: 2rem 0 8rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero-banner img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            opacity: 0.8;
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+        .hero-content {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 100%;
+        }
+        .home-grid {
+            margin-top: -6rem; /* Overlap banner */
+            position: relative;
+            z-index: 20;
+        }
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .category-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .category-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
+        .category-card a { font-size: 0.875rem; color: var(--link-color); font-weight: 500; }
+        .category-card a:hover { color: var(--link-hover); text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="hero-banner">
+            <div class="hero-content">
+                <!-- Banner Text or Image could go here -->
+            </div>
+            <!-- Placeholder for banner image -->
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop" alt="Banner" style="width:100%; height:350px;">
+        </section>
+
+        <div class="container home-grid">
+            <div class="grid grid-cols-4 gap-4" style="margin-bottom: 2rem;">
+                <div class="category-card">
+                    <h3>Electronics & Gadgets</h3>
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80" alt="Electronics">
+                    <a href="/shop?category=electronics">See more</a>
+                </div>
+                <div class="category-card">
+                    <h3>Fashion & Apparel</h3>
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80" alt="Fashion">
+                    <a href="/shop?category=clothing">Shop now</a>
+                </div>
+                <div class="category-card">
+                    <h3>Home & Kitchen</h3>
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80" alt="Home">
+                    <a href="/shop?category=home-kitchen">Discover more</a>
+                </div>
+                <div class="category-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3>Sign in for the best experience</h3>
+                        <a href="/login" class="btn btn-primary" style="display:block; margin-top: 1rem; width: 100%;">Sign in securely</a>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1513116476489-7635e79feb27?w=400&q=80" style="height: 120px; border-radius:4px;" alt="Banner ad">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">Top Sellers in the Marketplace</h2>
+                <div id="featured-products" class="grid grid-cols-5 gap-4">
+                    <!-- Skeletons while loading -->
+                    <div class="product-card skeleton" style="height: 250px;"></div>
+                    <div class="product-card skeleton" style="height: 250px;"></div>
+                    <div class="product-card skeleton" style="height: 250px;"></div>
+                    <div class="product-card skeleton" style="height: 250px;"></div>
+                    <div class="product-card skeleton" style="height: 250px;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="module">
+        import { supabase } from './assets/js/lib/supabase.js';
+        import { createProductCard } from './assets/js/lib/components.js';
+
+        async function loadFeatured() {
+            const { data, error } = await supabase.from('products_view').select('*').limit(5);
+            const container = document.getElementById('featured-products');
+            if (error) { container.innerHTML = '<p>Error loading products.</p>'; return; }
+            
+            if (data && data.length > 0) {
+                container.innerHTML = data.map(p => createProductCard(p)).join('');
+            } else {
+                container.innerHTML = '<p>No products found. Add some in admin dashboard!</p>';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadFeatured);
+    </script>
+</body>
+</html>

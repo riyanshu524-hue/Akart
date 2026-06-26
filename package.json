@@ -1,0 +1,20 @@
+{
+  "name": "white-label-ecommerce",
+  "version": "1.0.0",
+  "description": "Production White-Label Ecommerce with Multi-Vendor Support",
+  "main": "api/create-order.js",
+  "scripts": {
+    "start": "vercel dev",
+    "deploy": "vercel --prod",
+    "generate-env": "node scripts/generate-env.js",
+    "build": "npm run generate-env"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "razorpay": "^2.9.2",
+    "resend": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

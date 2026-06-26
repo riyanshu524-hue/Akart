@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; color: #333;">
+  <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee;">
+    <h1 style="color: {{PRIMARY_COLOR}};">Invoice</h1>
+    <p><strong>{{STORE_NAME}}</strong></p>
+    <p>Order: {{ORDER_NUMBER}}</p>
+    <p>Date: {{DATE}}</p>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+      <tr style="background: #f9f9f9;">
+        <th style="padding: 10px; text-align: left;">Item</th>
+        <th style="padding: 10px; text-align: right;">Total</th>
+      </tr>
+      {{ITEMS_HTML}}
+    </table>
+    <h3 style="text-align: right; margin-top: 20px;">Total: {{TOTAL_AMOUNT}}</h3>
+  </div>
+</body>
+</html>

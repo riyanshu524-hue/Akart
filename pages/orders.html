@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module">
+        import { initAuth, currentUser } from '/assets/js/lib/supabase.js';
+        await initAuth();
+        if (!currentUser) window.location.href = '/login';
+    </script>
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .order-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 1.5rem; overflow: hidden; }
+        .order-header { background: #f0f2f2; padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-secondary); }
+        .order-header-group { display: flex; flex-direction: column; }
+        .order-body { padding: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container py-8">
+        <h1 class="mb-4">Your Orders</h1>
+        <div id="orders-container">
+            <p>Loading orders...</p>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/orders.js"></script>
+</body>
+</html>

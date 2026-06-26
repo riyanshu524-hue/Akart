@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module" src="/assets/js/main.js"></script>
+    <style>
+        .auth-container { max-width: 400px; margin: 4rem auto; padding: 2rem; background: var(--surface-color); border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-md); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <h2 class="text-center mb-4">Welcome Back</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+            </form>
+            <p class="text-center mt-4">Don't have an account? <a href="/register">Register</a></p>
+        </div>
+    </div>
+    <script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

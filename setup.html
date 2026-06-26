@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Setup Wizard</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        body { background-color: var(--bg-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .wizard-container { background: var(--surface-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); width: 100%; max-width: 600px; padding: 2rem; border: 1px solid var(--border-color); }
+        .step { display: none; }
+        .step.active { display: block; animation: slideIn 0.3s ease; }
+        .wizard-header { text-align: center; margin-bottom: 2rem; }
+        .wizard-footer { display: flex; justify-content: space-between; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="wizard-container">
+        <div class="wizard-header">
+            <h1 id="wizard-title">Welcome to Store Setup</h1>
+            <p id="wizard-desc" class="text-secondary">Let's configure your white-label platform.</p>
+        </div>
+        
+        <form id="setup-form">
+            <!-- Step 1: Admin Account -->
+            <div class="step active" id="step-1">
+                <h3>1. Create Admin Account</h3>
+                <div class="form-group mt-4">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="admin-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Admin Email</label>
+                    <input type="email" id="admin-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="admin-password" class="form-control" minlength="8" required>
+                </div>
+            </div>
+
+            <!-- Step 2: Branding -->
+            <div class="step" id="step-2">
+                <h3>2. Store Branding</h3>
+                <div class="form-group mt-4">
+                    <label class="form-label">Store Name</label>
+                    <input type="text" id="store-name" class="form-control" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Primary Color</label>
+                        <input type="color" id="primary-color" class="form-control" value="#000000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Accent Color</label>
+                        <input type="color" id="accent-color" class="form-control" value="#0066cc">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Logo URL (Optional)</label>
+                    <input type="url" id="logo-url" class="form-control" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Enable Multi-Vendor Marketplace?</label>
+                    <select id="marketplace-enabled" class="form-control">
+                        <option value="false">No (Single Vendor)</option>
+                        <option value="true">Yes (Multi-Vendor)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="wizard-footer">
+                <button type="button" id="prev-btn" class="btn btn-outline" style="display: none;">Back</button>
+                <button type="button" id="next-btn" class="btn btn-primary">Next</button>
+                <button type="submit" id="submit-btn" class="btn btn-primary" style="display: none;">Complete Setup</button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="/assets/js/setup.js"></script>
+</body>
+</html>

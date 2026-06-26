@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard</title>
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <script type="module">
+        import { initAuth, userProfile } from '/assets/js/lib/supabase.js';
+        await initAuth();
+        if (!userProfile || userProfile.role !== 'vendor') {
+            window.location.href = '/login';
+        }
+    </script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2 id="brand-name">Vendor Portal</h2>
+            </div>
+            <nav class="admin-nav">
+                <a href="/vendor" class="active">Dashboard</a>
+                <a href="/vendor/products.html">My Products</a>
+                <a href="/vendor/orders.html">Orders</a>
+                <a href="/vendor/wallet.html">Wallet & Payouts</a>
+                <a href="/" style="margin-top:2rem;">&larr; Back to Store</a>
+            </nav>
+        </aside>
+        
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Vendor Dashboard</h1>
+                <span id="vendor-status" class="badge"></span>
+            </header>
+
+            <div class="grid grid-cols-4 gap-6 mb-4">
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3 class="text-secondary">Lifetime Earnings</h3>
+                    <p class="product-price" id="v-kpi-revenue" style="font-size: 2rem;">₹0</p>
+                </div>
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3 class="text-secondary">Pending Balance</h3>
+                    <p class="product-price" id="v-kpi-pending" style="font-size: 2rem; color: var(--text-primary);">₹0</p>
+                </div>
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3 class="text-secondary">Orders</h3>
+                    <p class="product-price" id="v-kpi-orders" style="font-size: 2rem; color: var(--text-primary);">0</p>
+                </div>
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3 class="text-secondary">Active Products</h3>
+                    <p class="product-price" id="v-kpi-products" style="font-size: 2rem; color: var(--text-primary);">0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mt-4">
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3>Revenue (Last 30 Days)</h3>
+                    <canvas id="vendor-revenue-chart" style="width:100%; height:300px; margin-top: 1rem;"></canvas>
+                </div>
+                <div class="product-card" style="padding: 1.5rem;">
+                    <h3>Recent Orders</h3>
+                    <div class="table-container mt-4">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="v-recent-orders">
+                                <tr><td colspan="3">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/assets/js/vendor/dashboard.js"></script>
+    <script type="module">
+        import { loadStoreSettings } from '/assets/js/main.js';
+        await loadStoreSettings();
+    </script>
+</body>
+</html>
